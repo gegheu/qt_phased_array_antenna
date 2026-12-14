@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -42,7 +42,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
     <QtInstall>5.15.2_msvc2019_64</QtInstall>
-    <QtModules>core;gui;widgets</QtModules>
+    <QtModules>core;network;gui;widgets;serialport</QtModules>
     <QtBuildConfig>release</QtBuildConfig>
   </PropertyGroup>
   <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
@@ -59,119 +59,137 @@
     <Import Project="$(QtMsBuild)\Qt.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-  </PropertyGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+  <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\CYK\Desktop\qt_phased_array_antenna\qt_phased_array_antenna\x64\Debug\qt\uic</AdditionalIncludeDirectories>
-      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-    </ClCompile>
-    <Link>
-      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
-    </Link>
-  </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
-    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src\app;$(ProjectDir)src\widgets;$(ProjectDir)src\protocol;$(ProjectDir)src\communication;$(ProjectDir)forms;$(ProjectDir)x64\$(Configuration)\qt\uic;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateDebugInformation Condition="'$(Configuration)'=='Debug'">true</GenerateDebugInformation>
+      <GenerateDebugInformation Condition="'$(Configuration)'=='Release'">false</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
     <ClCompile>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <WarningLevel>Level3</WarningLevel>
-      <SDLCheck>true</SDLCheck>
-      <ConformanceMode>true</ConformanceMode>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
     </ClCompile>
     <Link>
-      <SubSystem>Windows</SubSystem>
-      <GenerateDebugInformation>false</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AnteCtrl.cpp" />
-    <ClCompile Include="AntennaProtocol.cpp" />
-    <ClCompile Include="CommManager.cpp" />
-    <ClCompile Include="iCommunication.cpp" />
-    <ClCompile Include="NavigaProtocol.cpp" />
-    <ClCompile Include="variableFreq.cpp" />
-    <ClCompile Include="powerCtrl.cpp" />
-    <ClCompile Include="PowerProtocol.cpp" />
-    <ClCompile Include="SerialConfigDialog.cpp" />
-    <ClCompile Include="SerialPort.cpp" />
-    <ClCompile Include="SerialPortManager.cpp" />
-    <ClCompile Include="Tcp.cpp" />
-    <ClCompile Include="TcpConfigDialog.cpp" />
-    <ClCompile Include="NaviUI.cpp" />
-    <ClCompile Include="HomePage.cpp" />
-    <ClCompile Include="HighOrbitStarTrackingWidget.cpp" />
-    <ClCompile Include="SatelliteSignalReceiverWidget.cpp" />
-    <ClCompile Include="LEOTrackPage.cpp" />
-    <ClCompile Include="WaveControl.cpp" />
-    <ClCompile Include="VFProtocol.cpp" />
-    <QtRcc Include="qt_phased_array_antenna.qrc" />
-    <ClCompile Include="mainwindow.cpp" />
-    <ClCompile Include="main.cpp" />
-    <QtUic Include="AnteCtrl.ui" />
-    <QtUic Include="HomePage.ui" />
-    <QtUic Include="HighOrbitStarTracking.ui" />
-    <QtUic Include="SatelliteSignalReceiver.ui" />
-    <QtUic Include="mainwindow.ui" />
-    <QtUic Include="powerCtrl.ui" />
-    <QtUic Include="SeialCongigDialog.ui" />
-    <QtUic Include="TcpConfigDialog.ui" />
-    <QtUic Include="variableFreq.ui" />
-    <QtUic Include="NaviReceiver.ui" />
-    <QtUic Include="LEOTrack.ui" />
-    <QtUic Include="WaveControl.ui" />
+    <ClCompile Include="src\widgets\CommunicationBar.cpp" />
+    <ClCompile Include="src\widgets\SerialControls.cpp" />
+    <QtMoc Include="src\widgets\CommunicationBar.h" />
+    <QtMoc Include="src\widgets\SerialControls.h" />
+    <ClCompile Include="src\widgets\WidgetCommands.cpp" />
+    <ClCompile Include="src\app\ProtocolSettings.cpp" />
+    <ClInclude Include="src\widgets\WidgetCommands.h" />
+    <ClInclude Include="src\app\ProtocolSettings.h" />
+    <ClCompile Include="src\widgets\AnteCtrl.cpp" />
+    <ClCompile Include="src\protocol\AntennaProtocol.cpp" />
+    <ClCompile Include="src\communication\CommManager.cpp" />
+    <ClCompile Include="src\communication\iCommunication.cpp" />
+    <ClCompile Include="src\protocol\NavigaProtocol.cpp" />
+    <ClCompile Include="src\widgets\variableFreq.cpp" />
+    <ClCompile Include="src\widgets\powerCtrl.cpp" />
+    <ClCompile Include="src\protocol\PowerProtocol.cpp" />
+    <ClCompile Include="src\communication\SerialConfigDialog.cpp" />
+    <ClCompile Include="src\communication\SerialPort.cpp" />
+    <ClCompile Include="src\communication\SerialPortManager.cpp" />
+    <ClCompile Include="src\communication\Tcp.cpp" />
+    <ClCompile Include="src\communication\TcpConfigDialog.cpp" />
+    <ClCompile Include="src\widgets\NaviUI.cpp" />
+    <ClCompile Include="src\widgets\HomePage.cpp" />
+    <ClCompile Include="src\widgets\HighOrbitStarTrackingWidget.cpp" />
+    <ClCompile Include="src\protocol\HighOrbitStarTrackingProtocol.cpp" />
+    <ClCompile Include="src\widgets\SatelliteSignalReceiverWidget.cpp" />
+    <ClCompile Include="src\protocol\SatelliteSignalReceiverProtocol.cpp" />
+    <ClCompile Include="src\widgets\DirectionIndicator.cpp" />
+    <QtMoc Include="src\widgets\DirectionIndicator.h" />
+    <ClCompile Include="src\widgets\LEOTrackPage.cpp" />
+    <ClCompile Include="src\protocol\LEOTrackProtocol.cpp" />
+    <ClCompile Include="src\widgets\WaveControl.cpp" />
+    <ClCompile Include="src\protocol\WaveControlProtocol.cpp" />
+    <ClCompile Include="src\protocol\VFProtocol.cpp" />
+    <QtRcc Include="resources\qt_phased_array_antenna.qrc" />
+    <ClCompile Include="src\app\mainwindow.cpp" />
+    <ClCompile Include="src\app\main.cpp" />
+    <QtUic Include="forms\AnteCtrl.ui" />
+    <QtUic Include="forms\HomePage.ui" />
+    <QtUic Include="forms\HighOrbitStarTracking.ui" />
+    <QtUic Include="forms\SatelliteSignalReceiver.ui" />
+    <QtUic Include="forms\mainwindow.ui" />
+    <QtUic Include="forms\powerCtrl.ui" />
+    <QtUic Include="forms\SeialCongigDialog.ui" />
+    <QtUic Include="forms\TcpConfigDialog.ui" />
+    <QtUic Include="forms\variableFreq.ui" />
+    <QtUic Include="forms\NaviReceiver.ui" />
+    <QtUic Include="forms\LEOTrack.ui" />
+    <QtUic Include="forms\WaveControl.ui" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="mainwindow.h" />
+    <QtMoc Include="src\app\mainwindow.h" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="SerialPort.h" />
+    <QtMoc Include="src\communication\SerialPort.h" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="Tcp.h" />
+    <QtMoc Include="src\communication\Tcp.h" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="iCommunication.h" />
+    <QtMoc Include="src\communication\icommunication.h" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="NaviUI.h" />
-    <QtMoc Include="HomePage.h" />
-    <QtMoc Include="HighOrbitStarTrackingWidget.h" />
-    <ClInclude Include="SatelliteSignalReceiverWidget.h" />
-    <QtMoc Include="LEOTrackPage.h" />
-    <QtMoc Include="WaveControl.h" />
-    <QtMoc Include="SerialPortManager.h" />
-    <QtMoc Include="SerialConfigDialog.h" />
-    <QtMoc Include="TcpConfigDialog.h" />
-    <QtMoc Include="CommManager.h" />
-    <QtMoc Include="AntennaProtocol.h" />
-    <QtMoc Include="iProtocol.h" />
-    <QtMoc Include="variableFreq.h" />
-    <QtMoc Include="powerCtrl.h" />
-    <QtMoc Include="AnteCtrl.h" />
-    <QtMoc Include="PowerProtocol.h" />
-    <QtMoc Include="NavigaProtocol.h" />
-    <ClInclude Include="ProtocolFactory.h" />
-    <QtMoc Include="VFProtocol.h" />
+    <QtMoc Include="src\widgets\NaviUI.h" />
+    <QtMoc Include="src\widgets\HomePage.h" />
+    <QtMoc Include="src\widgets\HighOrbitStarTrackingWidget.h" />
+    <QtMoc Include="src\widgets\SatelliteSignalReceiverWidget.h" />
+    <QtMoc Include="src\widgets\LEOTrackPage.h" />
+    <QtMoc Include="src\widgets\WaveControl.h" />
+    <QtMoc Include="src\communication\SerialPortManager.h" />
+    <QtMoc Include="src\communication\SerialConfigDialog.h" />
+    <QtMoc Include="src\communication\TcpConfigDialog.h" />
+    <QtMoc Include="src\communication\CommManager.h" />
+    <QtMoc Include="src\protocol\AntennaProtocol.h" />
+    <QtMoc Include="src\protocol\iProtocol.h" />
+    <QtMoc Include="src\widgets\variableFreq.h" />
+    <QtMoc Include="src\widgets\powerCtrl.h" />
+    <QtMoc Include="src\widgets\AnteCtrl.h" />
+    <QtMoc Include="src\protocol\PowerProtocol.h" />
+    <QtMoc Include="src\protocol\NavigaProtocol.h" />
+    <QtMoc Include="src\protocol\LEOTrackProtocol.h" />
+    <QtMoc Include="src\protocol\WaveControlProtocol.h" />
+    <QtMoc Include="src\protocol\HighOrbitStarTrackingProtocol.h" />
+    <QtMoc Include="src\protocol\SatelliteSignalReceiverProtocol.h" />
+    <QtMoc Include="src\protocol\VFProtocol.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="cpp.hint" />
+    <ClCompile Include="src\app\StatusDisplay.cpp" />
+    <ClCompile Include="src\protocol\TerminalModemProtocol.cpp" />
+    <ClCompile Include="src\protocol\ProtocolFactory.cpp" />
+    <ClInclude Include="src\communication\UiRoutes.h" />
+    <ClInclude Include="src\protocol\ProtocolFactory.h" />
+    <ClInclude Include="src\protocol\template\LineProtocol.h" />
+    <QtMoc Include="src\protocol\IBusinessProtocol.h" />
+    <ClCompile Include="src\protocol\UiBusinessProtocol.cpp" />
+    <QtMoc Include="src\protocol\UiBusinessProtocol.h" />
+    <QtMoc Include="src\protocol\TerminalModemProtocol.h" />
+    <ClCompile Include="src\communication\ReceivePlaceholder.cpp" />
+    <ClCompile Include="src\communication\Udp.cpp" />
+    <QtMoc Include="src\communication\Udp.h" />
+    <ClInclude Include="src\app\StatusDisplay.h" />
+    <ClInclude Include="src\data\DeviceData.h" />
+    <QtMoc Include="src\communication\ReceivePlaceholder.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

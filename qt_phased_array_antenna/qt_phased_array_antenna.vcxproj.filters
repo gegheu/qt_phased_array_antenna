@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -35,190 +35,236 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <QtRcc Include="qt_phased_array_antenna.qrc">
+    <QtRcc Include="resources\qt_phased_array_antenna.qrc">
       <Filter>Resource Files</Filter>
     </QtRcc>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
+    <ClCompile Include="src\app\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="mainwindow.cpp">
+    <ClCompile Include="src\app\mainwindow.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="Tcp.cpp">
+    <ClCompile Include="src\communication\Tcp.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="SerialPort.cpp">
+    <ClCompile Include="src\communication\SerialPort.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="VFProtocol.cpp">
+    <ClCompile Include="src\protocol\VFProtocol.cpp">
       <Filter>Source Files\protocol</Filter>
     </ClCompile>
-    <ClCompile Include="CommManager.cpp">
+    <ClCompile Include="src\communication\CommManager.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="AntennaProtocol.cpp">
+    <ClCompile Include="src\protocol\AntennaProtocol.cpp">
       <Filter>Source Files\protocol</Filter>
     </ClCompile>
-    <ClCompile Include="SerialConfigDialog.cpp">
+    <ClCompile Include="src\communication\SerialConfigDialog.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="TcpConfigDialog.cpp">
+    <ClCompile Include="src\communication\TcpConfigDialog.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="iCommunication.cpp">
+    <ClCompile Include="src\communication\iCommunication.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="SerialPortManager.cpp">
+    <ClCompile Include="src\communication\SerialPortManager.cpp">
       <Filter>Source Files\communication</Filter>
     </ClCompile>
-    <ClCompile Include="NaviUI.cpp">
+    <ClCompile Include="src\widgets\NaviUI.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="HomePage.cpp">
+    <ClCompile Include="src\widgets\HomePage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="HighOrbitStarTrackingWidget.cpp">
+    <ClCompile Include="src\widgets\HighOrbitStarTrackingWidget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="SatelliteSignalReceiverWidget.cpp">
+    <ClCompile Include="src\widgets\SatelliteSignalReceiverWidget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="LEOTrackPage.cpp">
+    <ClCompile Include="src\widgets\DirectionIndicator.cpp"><Filter>Source Files</Filter></ClCompile>
+    <QtMoc Include="src\widgets\DirectionIndicator.h"><Filter>Header Files</Filter></QtMoc>
+    <ClCompile Include="src\widgets\LEOTrackPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="WaveControl.cpp">
+    <ClCompile Include="src\widgets\WaveControl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="powerCtrl.cpp">
+    <ClCompile Include="src\widgets\powerCtrl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="AnteCtrl.cpp">
+    <ClCompile Include="src\widgets\AnteCtrl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PowerProtocol.cpp">
+    <ClCompile Include="src\protocol\PowerProtocol.cpp">
       <Filter>Source Files\protocol</Filter>
     </ClCompile>
-    <ClCompile Include="variableFreq.cpp">
+    <ClCompile Include="src\widgets\variableFreq.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="NavigaProtocol.cpp">
+    <ClCompile Include="src\protocol\NavigaProtocol.cpp">
+      <Filter>Source Files\protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="src\protocol\LEOTrackProtocol.cpp">
+      <Filter>Source Files\protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="src\protocol\WaveControlProtocol.cpp">
+      <Filter>Source Files\protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="src\protocol\HighOrbitStarTrackingProtocol.cpp">
+      <Filter>Source Files\protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="src\protocol\SatelliteSignalReceiverProtocol.cpp">
       <Filter>Source Files\protocol</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="SerialPort.h">
+    <QtMoc Include="src\communication\SerialPort.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="mainwindow.h">
+    <QtMoc Include="src\app\mainwindow.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="Tcp.h">
+    <QtMoc Include="src\communication\Tcp.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="iCommunication.h">
+    <QtMoc Include="src\communication\icommunication.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="AntennaProtocol.h">
+    <QtMoc Include="src\protocol\AntennaProtocol.h">
       <Filter>Header Files\protocol</Filter>
     </QtMoc>
-    <QtMoc Include="VFProtocol.h">
+    <QtMoc Include="src\protocol\VFProtocol.h">
       <Filter>Header Files\protocol</Filter>
     </QtMoc>
-    <QtMoc Include="iProtocol.h">
+    <QtMoc Include="src\protocol\iProtocol.h">
       <Filter>Header Files\protocol</Filter>
     </QtMoc>
-    <QtMoc Include="CommManager.h">
+    <QtMoc Include="src\communication\CommManager.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="TcpConfigDialog.h">
+    <QtMoc Include="src\communication\TcpConfigDialog.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="SerialConfigDialog.h">
+    <QtMoc Include="src\communication\SerialConfigDialog.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="variableFreq.h">
+    <QtMoc Include="src\widgets\variableFreq.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="SerialPortManager.h">
+    <QtMoc Include="src\communication\SerialPortManager.h">
       <Filter>Header Files\communication</Filter>
     </QtMoc>
-    <QtMoc Include="NaviUI.h">
+    <QtMoc Include="src\widgets\NaviUI.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="HomePage.h">
+    <QtMoc Include="src\widgets\HomePage.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="HighOrbitStarTrackingWidget.h">
+    <QtMoc Include="src\widgets\HighOrbitStarTrackingWidget.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <ClInclude Include="SatelliteSignalReceiverWidget.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <QtMoc Include="LEOTrackPage.h">
+    <QtMoc Include="src\widgets\SatelliteSignalReceiverWidget.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="WaveControl.h">
+    <QtMoc Include="src\widgets\LEOTrackPage.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="powerCtrl.h">
+    <QtMoc Include="src\widgets\WaveControl.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="AnteCtrl.h">
+    <QtMoc Include="src\widgets\powerCtrl.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="PowerProtocol.h">
+    <QtMoc Include="src\widgets\AnteCtrl.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="src\protocol\PowerProtocol.h">
       <Filter>Header Files\protocol</Filter>
     </QtMoc>
-    <QtMoc Include="NavigaProtocol.h">
+    <QtMoc Include="src\protocol\NavigaProtocol.h">
+      <Filter>Header Files\protocol</Filter>
+    </QtMoc>
+    <QtMoc Include="src\protocol\LEOTrackProtocol.h">
+      <Filter>Header Files\protocol</Filter>
+    </QtMoc>
+    <QtMoc Include="src\protocol\WaveControlProtocol.h">
+      <Filter>Header Files\protocol</Filter>
+    </QtMoc>
+    <QtMoc Include="src\protocol\HighOrbitStarTrackingProtocol.h">
+      <Filter>Header Files\protocol</Filter>
+    </QtMoc>
+    <QtMoc Include="src\protocol\SatelliteSignalReceiverProtocol.h">
       <Filter>Header Files\protocol</Filter>
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <QtUic Include="SeialCongigDialog.ui">
+    <QtUic Include="forms\SeialCongigDialog.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="TcpConfigDialog.ui">
+    <QtUic Include="forms\TcpConfigDialog.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="mainwindow.ui">
+    <QtUic Include="forms\mainwindow.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="variableFreq.ui">
+    <QtUic Include="forms\variableFreq.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="NaviReceiver.ui">
+    <QtUic Include="forms\NaviReceiver.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="powerCtrl.ui">
+    <QtUic Include="forms\powerCtrl.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="AnteCtrl.ui">
+    <QtUic Include="forms\AnteCtrl.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="HomePage.ui">
+    <QtUic Include="forms\HomePage.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="HighOrbitStarTracking.ui">
+    <QtUic Include="forms\HighOrbitStarTracking.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="SatelliteSignalReceiver.ui">
+    <QtUic Include="forms\SatelliteSignalReceiver.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="LEOTrack.ui">
+    <QtUic Include="forms\LEOTrack.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="WaveControl.ui">
+    <QtUic Include="forms\WaveControl.ui">
       <Filter>Form Files</Filter>
     </QtUic>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ProtocolFactory.h">
-      <Filter>Header Files\protocol</Filter>
-    </ClInclude>
+    <ClCompile Include="src\widgets\CommunicationBar.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\widgets\SerialControls.cpp"><Filter>Source Files</Filter></ClCompile>
+    <QtMoc Include="src\widgets\CommunicationBar.h"><Filter>Header Files</Filter></QtMoc>
+    <QtMoc Include="src\widgets\SerialControls.h"><Filter>Header Files</Filter></QtMoc>
+    <ClCompile Include="src\widgets\WidgetCommands.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\app\ProtocolSettings.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClInclude Include="src\widgets\WidgetCommands.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\app\ProtocolSettings.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="src\app\StatusDisplay.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\protocol\TerminalModemProtocol.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <QtMoc Include="src\protocol\TerminalModemProtocol.h"><Filter>Header Files\protocol</Filter></QtMoc>
+    <ClCompile Include="src\communication\ReceivePlaceholder.cpp"><Filter>Source Files\communication</Filter></ClCompile>
+    <ClCompile Include="src\communication\Udp.cpp"><Filter>Source Files\communication</Filter></ClCompile>
+    <QtMoc Include="src\communication\Udp.h"><Filter>Header Files\communication</Filter></QtMoc>
+    <ClInclude Include="src\app\StatusDisplay.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\data\DeviceData.h"><Filter>Header Files</Filter></ClInclude>
+    <QtMoc Include="src\communication\ReceivePlaceholder.h"><Filter>Header Files\communication</Filter></QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <None Include="cpp.hint" />
+    <ClCompile Include="src\protocol\ProtocolFactory.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <ClInclude Include="src\communication\UiRoutes.h"><Filter>Header Files\communication</Filter></ClInclude>
+    <ClInclude Include="src\protocol\ProtocolFactory.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <ClInclude Include="src\protocol\template\LineProtocol.h"><Filter>Header Files\protocol</Filter></ClInclude>
+    <QtMoc Include="src\protocol\IBusinessProtocol.h"><Filter>Header Files\protocol</Filter></QtMoc>
+    <ClCompile Include="src\protocol\UiBusinessProtocol.cpp"><Filter>Source Files\protocol</Filter></ClCompile>
+    <QtMoc Include="src\protocol\UiBusinessProtocol.h"><Filter>Header Files\protocol</Filter></QtMoc>
   </ItemGroup>
 </Project>
