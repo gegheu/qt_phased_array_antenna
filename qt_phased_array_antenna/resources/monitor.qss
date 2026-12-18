@@ -1,0 +1,89 @@
+QMainWindow, QDialog, #scrollWaveControlContent, #scrollHighOrbitContent {
+    background: #f2f5f9;
+}
+QTabWidget::pane {
+    border: 1px solid #cbd6e1;
+    background: white;
+}
+QTabBar::tab {
+    background: #e5ecf3;
+    color: #344c64;
+    padding: 8px 15px;
+    margin-right: 2px;
+    border-bottom: 3px solid transparent;
+}
+QTabBar::tab:hover { background: #d9e8f6; }
+QTabBar::tab:selected {
+    color: #105b99;
+    background: white;
+    border-bottom-color: #1474b9;
+}
+QGroupBox {
+    color: #1a4769;
+    background: white;
+    border: 1px solid #cfdae5;
+    border-radius: 5px;
+    margin-top: 9px;
+    padding-top: 7px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    background: white;
+}
+QLabel, QRadioButton { color: #243c52; }
+QLineEdit, QTextEdit, QComboBox {
+    background: white;
+    color: #162f46;
+    border: 1px solid #a8bacc;
+    border-radius: 3px;
+    padding: 2px 4px;
+    selection-background-color: #1969a7;
+    selection-color: white;
+}
+QLineEdit, QComboBox { min-height: 19px; }
+QLineEdit:read-only, QTextEdit[readOnly="true"] { background: #f2f6fa; border-color: #d9e3ec; }
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus { border-color: #1474b9; }
+QPushButton {
+    background: #eff6fc;
+    color: #17567e;
+    border: 1px solid #9bbdd9;
+    border-radius: 4px;
+    padding: 3px 8px;
+    min-height: 19px;
+}
+QPushButton:hover, QPushButton:focus { background: #deefff; border-color: #1474b9; }
+QPushButton:pressed { background: #c9e3fb; }
+QPushButton:disabled, QLineEdit:disabled { background: #edf0f3; color: #798795; border-color: #d1dae3; }
+#directionDiagramArea {
+    background: #f5f9fd;
+    border: 1px solid #cfdae5;
+    border-radius: 4px;
+}
+#directionSource { color: #145d95; font-weight: bold; }
+#directionStage, #azimuthLabel, #elevationLabel { color: #526b82; }
+#azimuthDelta, #elevationDelta { color: #105b99; font-weight: bold; }
+
+#communicationBar {
+    background: #f5f9fd;
+    border: 1px solid #d4e2ef;
+    border-radius: 5px;
+}
+#communicationBar QLabel, #communicationBar QPushButton { font-size: 10pt; }
+#communicationBar QPushButton[portId] {
+    background: white;
+    color: #345a78;
+    border-radius: 0;
+    padding: 3px 13px;
+}
+#communicationBar QPushButton#useSerial { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+#communicationBar QPushButton#useUdp { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+#communicationBar QPushButton[portId]:hover { background: #e0effc; }
+#communicationBar QPushButton[portId]:disabled { color: #7b8c9b; background: #edf2f7; }
+#communicationBar QPushButton[portId]:checked {
+    color: white;
+    background: #1369a9;
+    border-color: #1369a9;
+}
+#connectionDetails { color: #475f78; }
